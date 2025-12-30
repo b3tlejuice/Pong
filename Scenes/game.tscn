@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://el848u4qo4qr"]
+
+[ext_resource type="PackedScene" uid="uid://cf0wqqajrixk6" path="res://Scenes/menu.tscn" id="1_ebmjs"]
+[ext_resource type="Script" uid="uid://eic8uq0oux2w" path="res://Scripts/game.gd" id="1_qxrlw"]
+
+[node name="Game" type="Node"]
+process_mode = 3
+script = ExtResource("1_qxrlw")
+
+[node name="Menu" parent="." instance=ExtResource("1_ebmjs")]
+z_index = 1
+
+[connection signal="start_pve" from="Menu" to="." method="_on_menu_start_pve"]
+[connection signal="start_pvp" from="Menu" to="." method="_on_menu_start_pvp"]

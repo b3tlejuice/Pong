@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://ce8yomovt02cg"]
+
+[ext_resource type="PackedScene" uid="uid://1ultchtept2g" path="res://Scenes/wall.tscn" id="1_ci6au"]
+[ext_resource type="Script" uid="uid://dr6he0gkm6ywb" path="res://Scripts/map.gd" id="1_myvm1"]
+[ext_resource type="PackedScene" uid="uid://bwwlf04y8eefj" path="res://Scenes/goal.tscn" id="2_26yhd"]
+[ext_resource type="PackedScene" uid="uid://dsbpnw2odj4qb" path="res://Scenes/bat.tscn" id="3_p3ir5"]
+[ext_resource type="PackedScene" uid="uid://1cacgehoi8em" path="res://Scenes/score.tscn" id="4_q0mm3"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_p3ir5"]
+size = Vector2(6, 648)
+
+[node name="Map" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_myvm1")
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Wall_Top" parent="Walls" instance=ExtResource("1_ci6au")]
+
+[node name="Wall_Bot" parent="Walls" instance=ExtResource("1_ci6au")]
+position = Vector2(0, 658)
+
+[node name="Goals" type="Node2D" parent="."]
+
+[node name="Goal_Left" parent="Goals" instance=ExtResource("2_26yhd")]
+
+[node name="Goal_Right" parent="Goals" instance=ExtResource("2_26yhd")]
+position = Vector2(1800, 0)
+
+[node name="GUI" type="Node" parent="."]
+
+[node name="Score" parent="GUI" instance=ExtResource("4_q0mm3")]
+offset_left = 60.0
+offset_top = 10.0
+offset_right = -60.0
+offset_bottom = -10.0
+mouse_filter = 2
+
+[node name="Bat_Left" parent="." instance=ExtResource("3_p3ir5")]
+modulate = Color(1, 0.19999999, 0.19999999, 0.92156863)
+position = Vector2(30, 324)
+move_up = "keyboard_up"
+move_down = "keyboard_down"
+
+[node name="Bat_Right" parent="." instance=ExtResource("3_p3ir5")]
+modulate = Color(0.14901961, 0.43529412, 1, 0.92156863)
+position = Vector2(1122, 324)
+move_up = "arrow_up"
+move_down = "arrow_down"
+
+[node name="Separator" type="MeshInstance2D" parent="."]
+self_modulate = Color(0.24, 0.24, 0.24, 0.9411765)
+position = Vector2(576, 324)
+mesh = SubResource("QuadMesh_p3ir5")
+
+[node name="Spawnpoint" type="Marker2D" parent="."]
+position = Vector2(576, 40)
+gizmo_extents = 40.0

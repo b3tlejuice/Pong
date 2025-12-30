@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3 uid="uid://cf0wqqajrixk6"]
+
+[ext_resource type="Script" uid="uid://clr5ts00i816y" path="res://Scripts/menu.gd" id="1_1rerr"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1rerr")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="Container" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -186.0
+offset_top = -276.0
+offset_right = 187.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Label" type="Label" parent="Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 128
+text = "PONG"
+
+[node name="Buttons" type="VBoxContainer" parent="Container"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="Button_PVE" type="Button" parent="Container/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "  PVE  "
+
+[node name="Button_PVP" type="Button" parent="Container/Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "  PVP  "
+
+[connection signal="pressed" from="Container/Buttons/Button_PVE" to="." method="_on_button_pve_pressed"]
+[connection signal="pressed" from="Container/Buttons/Button_PVP" to="." method="_on_button_pvp_pressed"]

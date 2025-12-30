@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://k62th385fm0x"]
+
+[ext_resource type="Script" uid="uid://c2mdqnw75spd" path="res://Scripts/ball.gd" id="1_d60mj"]
+[ext_resource type="AudioStream" uid="uid://bedi7j1p1eiir" path="res://click.wav" id="2_ij5cq"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_ij5cq"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_376qj"]
+
+[node name="Ball" type="CharacterBody2D"]
+modulate = Color(0.3, 1, 0.3, 0.9019608)
+script = ExtResource("1_d60mj")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("SphereMesh_ij5cq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_376qj")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ij5cq")
+volume_db = 2.0
+pitch_scale = 1.6
